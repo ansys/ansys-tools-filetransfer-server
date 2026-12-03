@@ -1,4 +1,4 @@
-// Copyright (C) 2022 - 2026 ANSYS, Inc. and/or its affiliates.
+// Copyright (C) 2022 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 // SPDX-License-Identifier: MIT
 //
 //
@@ -66,7 +66,8 @@ auto get_request_checked(
     const api::UploadFileRequest::SubStepCase& expected_step_
 ) -> void {
     if (!stream_->Read(request_)) {
-        throw exceptions::invalid_argument("Request stream stopped prematurely."
+        throw exceptions::invalid_argument(
+            "Request stream stopped prematurely."
         );
     }
     if (request_->sub_step_case() != expected_step_) {
@@ -151,9 +152,11 @@ auto transfer(
                                  << file_size_ << " bytes.";
 
         out_file << chunk;
-        progress.set_state(boost::numeric_cast<pb_progress_t>(
-            (100 * num_bytes_received) / file_size_
-        ));
+        progress.set_state(
+            boost::numeric_cast<pb_progress_t>(
+                (100 * num_bytes_received) / file_size_
+            )
+        );
         stream_->Write(response);
     }
     if (num_bytes_received != file_size_) {
@@ -177,8 +180,10 @@ auto finalize(
     if (!source_sha1_hex_.empty()) {
         const auto dest_sha1_hex = detail::get_sha1_hex_digest(file_path_);
         if (source_sha1_hex_ != dest_sha1_hex) {
-            throw exceptions::data_loss("Checksum of the received file "
-                                        "does not match expected value.");
+            throw exceptions::data_loss(
+                "Checksum of the received file "
+                "does not match expected value."
+            );
         }
     }
 

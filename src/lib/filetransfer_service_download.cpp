@@ -1,4 +1,4 @@
-// Copyright (C) 2022 - 2026 ANSYS, Inc. and/or its affiliates.
+// Copyright (C) 2022 - 2026 Synopsys, Inc. and ANSYS, Inc. All rights reserved.
 // SPDX-License-Identifier: MIT
 //
 //
@@ -70,7 +70,8 @@ auto get_request_checked(
     auto* request =
         google::protobuf::Arena::Create<api::DownloadFileRequest>(&arena_);
     if (!stream_->Read(request)) {
-        throw exceptions::invalid_argument("Request stream stopped prematurely."
+        throw exceptions::invalid_argument(
+            "Request stream stopped prematurely."
         );
     }
     if (request->sub_step_case() != expected_step_) {
